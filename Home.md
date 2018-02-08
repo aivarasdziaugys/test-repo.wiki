@@ -78,3 +78,5 @@
     gradle benchmarks
 ## 12. Execute generated jar
     java -jar build/libs/shadow.jar
+### 12.1. Export results to file
+    java -jar build/libs/shadow.jar -rf [json|csv|text|scsv|latex]

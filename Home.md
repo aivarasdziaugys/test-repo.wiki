@@ -24,3 +24,14 @@
             }
         }
     }
+## 5. Add JMH dependencies
+    dependencies {
+        ...
+        compile group: 'org.openjdk.jmh', name: 'jmh-core', version: '1.20'
+        compileOnly group: 'org.openjdk.jmh', name: 'jmh-generator-annprocess', version: '1.20'
+        compile "me.champeau.gradle:jmh-gradle-plugin:0.4.5"
+    }
+## 6. Create gradle task for source files collection
+    task perfJar(type: Jar, dependsOn: jmhClasses) {
+        from sourceSets.test.output + sourceSets.jmh.output
+    }

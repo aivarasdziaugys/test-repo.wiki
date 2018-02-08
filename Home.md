@@ -1,4 +1,4 @@
-# JMH Benchmarking test setup for spring boot application
+# JMH Benchmarking test setup for spring boot application (Gradle 4+)
 ## 1. Initialize (or create with) Gradle in project directory
  `gradle init`
 ## 2. Add jmh and shadow plugins to build.gradle

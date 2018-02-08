@@ -15,6 +15,14 @@
     }
 ## 4. Define source sets for Benchmark test directory
     sourceSets {
+        main {
+            java {
+                srcDirs = ['src']
+            }
+            resources {
+                srcDirs = ['src']
+            }
+        }
         jmh {
             java {
                 srcDirs = ['jmh']

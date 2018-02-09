@@ -17,18 +17,18 @@
     sourceSets {
         main {
             java {
-                srcDirs = ['src']
+                srcDirs = ['src/main/java']
             }
             resources {
-                srcDirs = ['src']
+                srcDirs = ['src/main/resources']
             }
         }
         jmh {
             java {
-                srcDirs = ['jmh']
+                srcDirs = ['src/jmh/java']
             }
             resources {
-                srcDirs = ['jmh']
+                srcDirs = ['src/jmh/resources']
             }
         }
     }
@@ -41,12 +41,13 @@
     }
 ## 6. Create gradle task for source files collection
     task perfJar(type: Jar, dependsOn: jmhClasses) {
-        from sourceSets.test.output + sourceSets.jmh.output
+        from sourceSets.main.output
     }
 ## 7. Add gradle task dependent on perfJar
     task benchmarks(dependsOn: perfJar) {
         shadowJar {
             classifier = ''
+            from sourceSets.jmh.output
             baseName 'shadow'
             configurations = [project.configurations.testRuntime]
             manifest {
